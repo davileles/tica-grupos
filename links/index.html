@@ -132,12 +132,24 @@ var BASE = 'https://ir.ticapromos.com.br/';
 
 var params = new URLSearchParams(location.search);
 var origem = (params.get('o') || params.get('utm_source') || 'links').slice(0, 40);
+// Parametros do anuncio (desde 15/12/2026): repassa utm_* e os ids do
+// conjunto/anuncio da Meta ao distribuidor, que grava cada entrada em
+// tsp/cliques_convite_<dia>.json. So entra o que veio na URL; sem nenhum,
+// o link fica igual ao de antes (so ?o=).
+var PARAMS_ANUNCIO = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'adset_id', 'ad_id'];
+var anuncio = '';
+for (var ia = 0; ia < PARAMS_ANUNCIO.length; ia++) {
+  var va = params.get(PARAMS_ANUNCIO[ia]) || '';
+  if (PARAMS_ANUNCIO[ia] === 'adset_id' || PARAMS_ANUNCIO[ia] === 'ad_id') va = va.replace(/\D/g, '');
+  va = va.slice(0, 160);
+  if (va) anuncio += '&' + PARAMS_ANUNCIO[ia] + '=' + encodeURIComponent(va);
+}
 var chaveDestaque = params.get('d');
 if (!GRUPOS.some(function (g) { return g.slug === chaveDestaque; })) chaveDestaque = 'geral';
 
 function $(id) { return document.getElementById(id); }
 function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
-function destino(g) { return BASE + g.slug + '?o=' + encodeURIComponent(origem); }
+function destino(g) { return BASE + g.slug + '?o=' + encodeURIComponent(origem) + anuncio; }
 function registrar(g) {
   window.dataLayer = window.dataLayer || [];
   window.dataLayer.push({ event:'entrar_grupo', nicho:g.slug, local:'links', origem:origem });

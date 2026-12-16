@@ -63,6 +63,8 @@ h2{font-family:var(--titulo);font-weight:400;font-size:clamp(38px,5.4vw,60px);li
 .hero h1 span{display:block;color:var(--coral)}
 .hero p{font-size:clamp(16px,1.7vw,19px);color:var(--suave);margin:20px 0 28px;max-width:46ch}
 .hero p strong{color:var(--texto)}
+.hero p.prova{font-size:13.5px;color:var(--suave);margin:12px 0 0;max-width:none}
+.hero p.prova b{color:var(--texto);font-weight:900}
 .garantias{list-style:none;display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px;font-size:13px;color:var(--suave)}
 .garantias li::before{content:"✓";color:var(--wpp);font-weight:900;margin-right:6px}
 
@@ -97,14 +99,9 @@ h2{font-family:var(--titulo);font-weight:400;font-size:clamp(38px,5.4vw,60px);li
 .plq-preco{background:var(--bg);color:var(--texto);border-radius:10px;padding:14px 16px 16px}
 .plq-preco small{display:block;font-size:12px;font-weight:700;color:var(--suave)}
 .plq-preco b.valor{display:block;font-family:var(--titulo);font-weight:400;font-size:clamp(50px,7vw,60px);line-height:1;letter-spacing:.5px}
-.barras{margin-top:10px;display:grid;gap:7px}
-.barra{display:grid;grid-template-columns:86px 1fr 84px;align-items:center;gap:10px;font-size:12.5px;font-weight:700;color:var(--cinza)}
-.barra .trilho{height:9px;background:var(--surface-2);border-radius:99px;overflow:hidden}
-.barra .trilho i{display:block;height:100%;width:0;border-radius:99px;transition:width .6s cubic-bezier(.2,.8,.2,1)}
-.barra.tipico i{background:var(--ardosia)}
-.barra.ticado i{background:var(--coral)}
-.barra em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
-.barra.ticado em{color:var(--coral);font-weight:900}
+.plq-preco small s{color:var(--cinza);text-decoration-color:var(--coral);text-decoration-thickness:2px}
+.plq-linha{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;margin-top:2px}
+.plq-sobrou{background:var(--coral);color:#fff;border-radius:8px;padding:5px 10px;font-weight:900;font-size:16px;line-height:1.2;white-space:nowrap}
 .plq-rodape{font-size:12px;color:#616880;font-weight:700;margin-top:10px;padding:0 8px}
 .plaqueta .plq-cab,.plaqueta .plq-meio,.plaqueta .plq-preco,.plaqueta .plq-rodape{transition:opacity .22s}
 .plaqueta.trocando .plq-cab,.plaqueta.trocando .plq-meio,.plaqueta.trocando .plq-preco,.plaqueta.trocando .plq-rodape{opacity:0}
@@ -126,22 +123,25 @@ h2{font-family:var(--titulo);font-weight:400;font-size:clamp(38px,5.4vw,60px);li
 .regras li::before{content:counter(r,decimal-leading-zero);font-family:var(--titulo);font-size:34px;color:var(--coral);line-height:1;display:block;margin-bottom:10px}
 .regras b{display:block;font-size:18px;font-weight:900;margin-bottom:6px}
 .regras p{color:var(--suave);font-size:15px}
+.faixa .regras li{background:var(--bg)}
 .marcas{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
 .marcas span{font-family:var(--titulo);font-size:20px;letter-spacing:1px;color:var(--cinza);border:1px solid var(--linha);border-radius:8px;padding:4px 12px 2px}
 
 /* ── Vitrine ──────────────────────────────────────────────────────── */
-.data-chave{display:inline-flex;align-items:baseline;gap:8px;border:1px solid var(--linha);background:var(--bg);
+.data-chave{display:inline-flex;align-items:baseline;gap:8px;border:1px solid var(--linha);background:var(--surface);
   border-radius:999px;padding:7px 16px;font-weight:800;font-size:14px;margin-bottom:18px}
 .data-chave b{color:var(--coral);font-weight:900}
 .data-chave[hidden]{display:none}
 .prateleira{display:grid;grid-auto-flow:column;grid-auto-columns:210px;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;
   padding:4px 2px 18px;scrollbar-width:thin;scrollbar-color:var(--linha) transparent}
-.achado{scroll-snap-align:start;background:var(--bg);border:1px solid var(--linha);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.achado{scroll-snap-align:start;background:var(--surface);border:1px solid var(--linha);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
 .achado img{aspect-ratio:1;object-fit:contain;width:100%;height:auto;background:#fff}
 .achado div{padding:12px 14px 14px;display:flex;flex-direction:column;gap:3px;flex:1}
 .achado .marca{font-family:var(--titulo);font-size:22px;letter-spacing:1px;line-height:1}
 .achado h3{font-size:13px;font-weight:700;line-height:1.3;color:var(--cinza);margin-bottom:auto}
-.achado .ref{font-size:12px;color:var(--ardosia);margin-top:8px}
+.achado .ref{font-size:12px;color:var(--suave);margin-top:8px}
+.achado .ref s{white-space:nowrap;color:var(--cinza);text-decoration-color:var(--coral);text-decoration-thickness:1.5px}
+.achado .sobrou{align-self:flex-start;background:var(--coral);color:#fff;border-radius:6px;padding:2px 8px;font-weight:900;font-size:13px;margin:3px 0 2px}
 .achado b{font-size:21px;font-weight:900;color:var(--coral);letter-spacing:-.4px;line-height:1.1}
 .achado small{font-size:11.5px;color:var(--suave)}
 .aviso-preco{font-size:12.5px;color:var(--ardosia);margin-top:4px;max-width:72ch}
@@ -176,7 +176,7 @@ footer p{font-size:12px;color:var(--ardosia);max-width:72ch;margin:0 auto;line-h
 .fixo .btn-wpp{padding:13px 22px;font-size:15px;max-width:400px}
 
 @media (max-width:820px){
-  .hero{grid-template-columns:1fr;gap:40px;padding-top:28px}
+  .hero{grid-template-columns:1fr;gap:32px;padding-top:22px}
   .dores-lista,.regras,.publicos{grid-template-columns:1fr}
   section{padding:52px 0}
   .prateleira{grid-auto-columns:170px;margin-right:calc(var(--pad) * -1)}
@@ -186,7 +186,13 @@ footer p{font-size:12px;color:var(--ardosia);max-width:72ch;margin:0 auto;line-h
   .plq-meio{grid-template-columns:92px 1fr;gap:12px}
   .plq-foto{width:92px;height:92px}
   .plq-marca{font-size:34px}
-  .barra{grid-template-columns:78px 1fr 76px}
+}
+@media (max-width:480px){
+  .btn-wpp{padding:17px 14px;gap:9px;font-size:15.5px;white-space:nowrap}
+  .btn-wpp img{width:24px;height:24px}
+}
+@media (max-width:370px){
+  .btn-wpp{font-size:15px;padding:16px 12px;gap:8px}
 }
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
@@ -205,13 +211,14 @@ footer p{font-size:12px;color:var(--ardosia);max-width:72ch;margin:0 auto;line-h
 
   <div class="hero">
     <div>
-      <h1>Ferramenta boa dura anos.<span>Não precisa custar preço de balcão.</span></h1>
-      <p>Furadeira, esmerilhadeira, lavadora e jogo de brocas mudam de preço toda semana nas lojas grandes. O Tico acompanha e <strong>avisa no seu WhatsApp quando cai de verdade</strong>, num grupo só de ferramenta.</p>
+      <h1>A mesma ferramenta.<span>Bem mais barata.</span></h1>
+      <p>Furadeira, parafusadeira, serra e lavadora mudam de preço toda semana nas lojas grandes. O Tico acompanha e <strong>avisa no seu WhatsApp quando cai de verdade</strong>, num grupo só de ferramenta.</p>
       <a class="btn-wpp cta" href="https://ir.ticapromos.com.br/ferramentas" data-local="hero">
         <img src="../imgs/whatsapp.png" alt="" width="26" height="26">
         <span>Entrar no grupo de ferramentas</span>
       </a>
       <ul class="garantias"><li>Grátis</li><li>Só ferramenta</li><li>Sai quando quiser</li></ul>
+      <p class="prova">Mais de <b>1.000 pessoas</b> já estão no grupo.</p>
     </div>
 
     <div class="plaqueta-area">
@@ -219,7 +226,7 @@ footer p{font-size:12px;color:var(--ardosia);max-width:72ch;margin:0 auto;line-h
         <i class="parafuso p1"></i><i class="parafuso p2"></i><i class="parafuso p3"></i><i class="parafuso p4"></i>
         <div class="plq-cab"><span id="plq-data">—</span><b id="plq-pct">—</b></div>
         <div class="plq-meio">
-          <img class="plq-foto" id="plq-foto" src="imgs/B096QQ2BFF.jpg" alt="" width="118" height="118">
+          <img class="plq-foto" id="plq-foto" src="imgs/B0C51C4ZTZ.jpg" alt="" width="118" height="118">
           <div>
             <div class="plq-marca" id="plq-marca">—</div>
             <div class="plq-nome" id="plq-nome">—</div>
@@ -227,11 +234,10 @@ footer p{font-size:12px;color:var(--ardosia);max-width:72ch;margin:0 auto;line-h
           </div>
         </div>
         <div class="plq-preco">
-          <small>Saiu por</small>
-          <b class="valor" id="plq-valor">—</b>
-          <div class="barras">
-            <div class="barra tipico"><span>Preço típico</span><span class="trilho"><i id="bar-tipico"></i></span><em id="val-tipico">—</em></div>
-            <div class="barra ticado"><span>No aviso</span><span class="trilho"><i id="bar-ticado"></i></span><em id="val-ticado">—</em></div>
+          <small>Costuma custar <s id="plq-tipico">R$ 388,85</s></small>
+          <div class="plq-linha">
+            <b class="valor" id="plq-valor">—</b>
+            <span class="plq-sobrou" id="plq-sobrou">Sobrou R$ 87</span>
           </div>
         </div>
         <div class="plq-rodape" id="plq-loja">—</div>
@@ -256,26 +262,25 @@ footer p{font-size:12px;color:var(--ardosia);max-width:72ch;margin:0 auto;line-h
 
 <section>
   <div class="wrap">
-    <h2>Como o Tico escolhe o que entra</h2>
-    <p class="intro">São três regras para decidir o que vira aviso no grupo, e o que fica de fora.</p>
-    <ul class="regras">
-      <li><b>Marca conhecida entra</b><p>Bosch, Makita, DeWalt, Vonder, Tramontina e outras. Inclui marca de baixo custo com linha própria, como Mondial e The Black Tools.</p></li>
-      <li><b>Genérico só bem abaixo do normal</b><p>Sem marca conhecida, só entra se estiver pelo menos 25% abaixo do que costuma custar no mês.</p></li>
-      <li><b>Voltagem de mentira fica fora</b><p>"48V" e "88V" em ferramenta sem marca não chegam ao grupo. Bateria de verdade não precisa exagerar.</p></li>
-    </ul>
-    <div class="marcas" aria-label="Algumas marcas que entram direto">
-      <span>Bosch</span><span>Makita</span><span>DeWalt</span><span>Vonder</span><span>Tramontina</span><span>Black+Decker</span><span>Kärcher</span><span>WAP</span><span>Stanley</span><span>Mondial</span>
-    </div>
+    <span class="data-chave" id="data-chave" hidden></span>
+    <h2 id="vitrine-titulo">O que o Tico já ticou</h2>
+    <p class="intro">Achados de marca que saíram no grupo em dezembro, comparados com o preço que cada um costuma custar.</p>
+    <div class="prateleira" id="prateleira" tabindex="0" aria-label="Achados de ferramentas enviados no grupo"></div>
+    <p class="aviso-preco">Preços da data do aviso. “Costuma custar” é a mediana do preço de vitrine dos 12 meses anteriores na Amazon e das leituras do Tico desde setembro no Mercado Livre. Preço e estoque mudam rápido, por isso o aviso chega na hora.</p>
   </div>
 </section>
 
 <section class="faixa">
   <div class="wrap">
-    <span class="data-chave" id="data-chave" hidden></span>
-    <h2 id="vitrine-titulo">O que o Tico já ticou</h2>
-    <p class="intro">Alguns achados de marca que já saíram no grupo, comparados com o preço típico do mês na mesma loja.</p>
-    <div class="prateleira" id="prateleira" tabindex="0" aria-label="Achados de ferramentas enviados no grupo"></div>
-    <p class="aviso-preco">Preços da data do aviso. Preço típico é a mediana do preço de vitrine que o Tico acompanhou no mês. Preço e estoque mudam rápido, por isso o aviso chega na hora.</p>
+    <h2>Como o Tico escolhe o que entra</h2>
+    <ul class="regras">
+      <li><b>Marca conhecida entra</b><p>Bosch, Makita, DeWalt, Vonder, Tramontina e outras com linha própria, como Mondial e The Black Tools.</p></li>
+      <li><b>Genérico só bem abaixo do normal</b><p>Sem marca conhecida, só entra com pelo menos 25% abaixo do que costuma custar.</p></li>
+      <li><b>Voltagem de mentira fica fora</b><p>"48V" e "88V" em ferramenta sem marca não chegam ao grupo.</p></li>
+    </ul>
+    <div class="marcas" aria-label="Algumas marcas que entram direto">
+      <span>Bosch</span><span>Makita</span><span>DeWalt</span><span>Vonder</span><span>Tramontina</span><span>Black+Decker</span><span>Kärcher</span><span>WAP</span><span>Stanley</span><span>Mondial</span>
+    </div>
   </div>
 </section>
 
@@ -294,8 +299,8 @@ footer p{font-size:12px;color:var(--ardosia);max-width:72ch;margin:0 auto;line-h
     <h2>Perguntas rápidas</h2>
     <div class="faq">
       <details><summary>É grátis mesmo?</summary><p>É. Os links são de afiliado: você paga o mesmo preço da loja e o grupo recebe uma comissão dela. Não existe plano pago.</p></details>
-      <details><summary>Vai lotar meu WhatsApp?</summary><p>Saem alguns avisos por semana, só de ferramenta. Se preferir, silencia o grupo e abre quando precisar comprar: os achados ficam lá.</p></details>
-      <details><summary>Só tem ferramenta cara?</summary><p>Não. Tem de trena e jogo de brocas a nível a laser, e marca de baixo custo também entra quando é marca de verdade.</p></details>
+      <details><summary>Vai lotar meu WhatsApp?</summary><p>Saem vários avisos por dia, de ferramenta e de cupom das lojas. Em dia de promoção forte passa de 30. Se preferir, silencia o grupo e abre quando precisar comprar: os achados ficam lá.</p></details>
+      <details><summary>Só tem ferramenta cara?</summary><p>Não. Tem de serrote de R$ 30 a serra mármore, e marca de baixo custo também entra quando é marca de verdade.</p></details>
       <details><summary>Como sei se serve para o que eu preciso?</summary><p>O aviso traz marca, modelo e a especificação principal (potência, voltagem, número de peças). Confira a ficha completa no site da loja antes de comprar.</p></details>
       <details><summary>E se eu quiser sair?</summary><p>É só sair do grupo, como qualquer outro. Sem cadastro e sem nada para cancelar.</p></details>
     </div>
@@ -330,22 +335,25 @@ footer p{font-size:12px;color:var(--ardosia);max-width:72ch;margin:0 auto;line-h
 
 <script>
 'use strict';
-// Achados reais do histórico de envios (davileles/dados, tsp/historico_envios).
-// Preço típico = mediana do preço de vitrine em tsp/precos_hist_2026-09.json.
-// Desconto e barras são calculados aqui, nunca digitados.
+// Achados reais do histórico de envios (davileles/dados, tsp/historico_envios_2026-12.json).
+// tipico = preço que o produto costuma custar: na Amazon, mediana do preço de
+// vitrine dos 12 meses anteriores (tsp/precos_keepa_ref.json, campo m365); no
+// Mercado Livre, mediana das leituras de tsp/precos_hist_* (set a dez).
+// Desconto e "sobrou" são calculados aqui, nunca digitados.
 var ACHADOS = [
-  { foto:'B07CVCTJLQ', marca:'Bosch',      nome:'Kit de pontas e brocas X-Line', fichas:['103 peças','titânio','maleta'], por:157.42, tipico:199.90, loja:'Mercado Livre', data:'30/08', cupom:true  },
-  { foto:'B0FP5K3JRP', marca:'WAP',        nome:'Lavadora de alta pressão WL 1800', fichas:['1500 PSI','1400 W'],       por:224.25, tipico:299.00, loja:'Mercado Livre', data:'24/08', cupom:true  },
-  { foto:'B076M75SZG', marca:'Tramontina', nome:'Trena de fibra de vidro',        fichas:['30 m'],                      por:39.29,  tipico:163.90, loja:'Amazon',        data:'05/09', cupom:false },
-  { foto:'B096QQ2BFF', marca:'Makita',     nome:'Esmerilhadeira angular M9510B', fichas:['850 W','115 mm'],            por:264.45, tipico:309.00, loja:'Mercado Livre', data:'27/08', cupom:true  },
-  { foto:'B0C4M74NQ9', marca:'DeWalt',     nome:'Nível a laser DW088CG',          fichas:['laser verde','30 m'],        por:610.90, tipico:705.00, loja:'Mercado Livre', data:'27/08', cupom:true  },
-  { foto:'B0DBJ9PSZY', marca:'Mondial',    nome:'Serra circular FSC-04',          fichas:['1500 W'],                    por:219.75, tipico:253.27, loja:'Amazon',        data:'29/08', cupom:false }
+  { foto:'B0C51C4ZTZ', marca:'Bosch',      nome:'Furadeira de impacto GSB 13 RE-M',   fichas:['750 W','127 V','maleta'],   por:301.41, tipico:388.85, loja:'Amazon',        data:'06/12', cupom:true  },
+  { foto:'B07B2XB9D4', marca:'Vonder',     nome:'Parafusadeira e furadeira a bateria', fichas:['12 V','bivolt','maleta'],   por:132.12, tipico:198.99, loja:'Amazon',        data:'05/12', cupom:true  },
+  { foto:'B076YK8YKN', marca:'Makita',     nome:'Serra mármore 4100NH3ZX2',            fichas:['1300 W','2 discos'],        por:265.30, tipico:364.90, loja:'Mercado Livre', data:'09/12', cupom:true  },
+  { foto:'B08SJ5YJYT', marca:'Vonder',     nome:'Soprador térmico STV 150',            fichas:['220 V'],                    por:112.54, tipico:157.50, loja:'Amazon',        data:'12/12', cupom:false },
+  { foto:'B076ZQZ8F5', marca:'Bosch',      nome:'Serra mármore GDC 150 Titan',         fichas:['1500 W','220 V'],           por:312.79, tipico:395.36, loja:'Amazon',        data:'05/12', cupom:true  },
+  { foto:'B076MB7QL9', marca:'Tramontina', nome:'Serrote Utility',                     fichas:['16 pol.'],                  por:30.82,  tipico:37.91,  loja:'Amazon',        data:'06/12', cupom:true  }
 ];
 
 var $ = function (id) { return document.getElementById(id); };
 function brl(v) { return 'R$ ' + Number(v).toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
 function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
 function pct(a) { return Math.round((1 - a.por / a.tipico) * 100); }
+function sobrou(a) { return 'Sobrou R$ ' + String(Math.round(a.tipico - a.por)).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
 var reduz = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // ── Plaqueta ───────────────────────────────────────────────────────────
@@ -354,7 +362,6 @@ function mostrar(i) {
   var a = ACHADOS[i], p = $('plaqueta');
   atual = i;
   p.classList.add('trocando');
-  $('bar-tipico').style.width = '0'; $('bar-ticado').style.width = '0';
   setTimeout(function () {
     $('plq-foto').src = 'imgs/' + a.foto + '.jpg';
     $('plq-foto').alt = a.marca + ' ' + a.nome;
@@ -364,14 +371,10 @@ function mostrar(i) {
     $('plq-data').textContent = 'Ticado em ' + a.data;
     $('plq-pct').textContent = '-' + pct(a) + '%';
     $('plq-valor').textContent = brl(a.por);
-    $('val-tipico').textContent = brl(a.tipico);
-    $('val-ticado').textContent = brl(a.por);
+    $('plq-tipico').textContent = brl(a.tipico);
+    $('plq-sobrou').textContent = sobrou(a);
     $('plq-loja').textContent = a.loja + (a.cupom ? ', com cupom' : '');
     p.classList.remove('trocando');
-    requestAnimationFrame(function () {
-      $('bar-tipico').style.width = '100%';
-      $('bar-ticado').style.width = Math.round(a.por / a.tipico * 100) + '%';
-    });
     var bts = $('plq-nav').children;
     for (var k = 0; k < bts.length; k++) bts[k].setAttribute('aria-current', String(k === i));
   }, reduz ? 0 : 230);
@@ -395,7 +398,8 @@ function agendar() {
 $('prateleira').innerHTML = ACHADOS.map(function (a) {
   return '<article class="achado"><img src="imgs/' + a.foto + '.jpg" alt="" loading="lazy" width="480" height="480">' +
     '<div><span class="marca">' + esc(a.marca) + '</span><h3>' + esc(a.nome) + '</h3>' +
-    '<span class="ref">Típico ' + brl(a.tipico) + '</span><b>' + brl(a.por) + '</b>' +
+    '<span class="ref">Costuma custar <s>' + brl(a.tipico) + '</s></span><b>' + brl(a.por) + '</b>' +
+    '<span class="sobrou">' + sobrou(a) + '</span>' +
     '<small>' + pct(a) + '% abaixo, ' + esc(a.loja) + ', ' + a.data + '</small></div></article>';
 }).join('');
 

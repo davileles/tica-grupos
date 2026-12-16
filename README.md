@@ -75,7 +75,10 @@ curadoria do grupo (as mesmas de `curadoriaNicho` em `dados/tsp/categorias.json`
 marca reconhecida entra, genérico só 25% abaixo da mediana, voltagem inflada
 fica fora) — se as regras mudarem lá, atualizar o texto da seção "Como o Tico
 escolhe o que entra". Selo de data: Dia dos Pais → Black Friday → Natal, a até
-75 dias da data, calculado no dia.
+75 dias da data, calculado no dia. Os achados (`ACHADOS`) usam como referência
+o preço que o produto costuma custar (mediana de 12 meses em
+`dados/tsp/precos_keepa_ref.json` na Amazon; mediana de `precos_hist_*` no
+Mercado Livre), nunca o "de" da loja; atualizar à mão quando envelhecerem.
 
 ## Agregador de links (`links/`)
 

@@ -146,9 +146,33 @@ h2{font-family:var(--titulo);font-weight:400;font-size:clamp(38px,5.4vw,60px);li
 .achado small{font-size:11.5px;color:var(--suave)}
 .aviso-preco{font-size:12.5px;color:var(--ardosia);margin-top:4px;max-width:72ch}
 
+/* ── Chega assim no WhatsApp ──────────────────────────────────────────
+   Reprodução em HTML (não é imagem) de avisos reais enviados no grupo. */
+.wa{max-width:380px;margin:0 auto;border-radius:18px;overflow:hidden;border:1px solid var(--linha);
+  box-shadow:0 24px 56px rgba(0,0,0,.5);background:#efeae2;
+  font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#111b21}
+.wa-topo{display:flex;align-items:center;gap:10px;background:#008069;color:#fff;padding:10px 14px}
+.wa-topo img{width:38px;height:38px;border-radius:50%;background:#fff;flex:none}
+.wa-topo b{display:block;font-size:15px;font-weight:600;line-height:1.25}
+.wa-topo span{display:block;font-size:12.5px;opacity:.85;line-height:1.25}
+.wa-conversa{padding:12px 10px 16px;display:flex;flex-direction:column;gap:10px}
+.wa-data{align-self:center;background:#fff;color:#54656f;font-size:12px;border-radius:8px;padding:4px 10px;box-shadow:0 1px .5px rgba(11,20,26,.13)}
+.wa-bolha{align-self:flex-start;width:86%;background:#fff;border-radius:0 10px 10px 10px;padding:4px 4px 6px;
+  box-shadow:0 1px .5px rgba(11,20,26,.13);font-size:14.5px;line-height:1.35;overflow-wrap:anywhere}
+.wa-nome{display:block;color:#c4532b;font-size:13px;font-weight:600;padding:2px 6px 4px}
+.wa-foto{display:block;width:100%;height:180px;object-fit:contain;background:#fff;border-radius:7px}
+.wa-texto{padding:6px 6px 0}
+.wa-texto p+p{margin-top:1.35em}
+.wa-texto b{font-weight:700}
+.wa-texto s{color:#111b21}
+.wa-link{color:#027eb5}
+.wa-hora{display:block;text-align:right;font-size:11px;color:#667781;padding:0 6px;margin-top:2px}
+.wa-legenda{font-size:12.5px;color:var(--suave);text-align:center;max-width:52ch;margin:14px auto 0}
+
 /* ── Dois públicos ────────────────────────────────────────────────── */
 .publicos{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .publico{border:1px solid var(--linha);border-radius:14px;padding:26px}
+.faixa .publico{background:var(--bg)}
 .publico i{font-style:normal;font-size:30px}
 .publico b{display:block;font-family:var(--titulo);font-weight:400;font-size:32px;letter-spacing:.5px;line-height:1;margin:10px 0 8px}
 .publico p{color:var(--suave);font-size:15.5px}
@@ -272,6 +296,47 @@ footer p{font-size:12px;color:var(--ardosia);max-width:72ch;margin:0 auto;line-h
 
 <section class="faixa">
   <div class="wrap">
+    <h2>Chega assim no seu WhatsApp</h2>
+    <p class="intro">Foto, preço, cupom e link. Você toca e cai direto na loja.</p>
+    <div class="wa" role="img" aria-label="Reprodução de dois avisos de oferta enviados no grupo de Ferramentas">
+      <div class="wa-topo">
+        <img src="imgs/tico-ferramentas.png" alt="" width="38" height="38" loading="lazy">
+        <div><b>Tica Promos - Ferramentas #01</b><span>grupo de ofertas</span></div>
+      </div>
+      <div class="wa-conversa">
+        <span class="wa-data">5 de dezembro</span>
+        <div class="wa-bolha">
+          <span class="wa-nome">Tica Promos</span>
+          <img class="wa-foto" src="imgs/B076ZQZ8F5.jpg" alt="" width="480" height="480" loading="lazy">
+          <div class="wa-texto">
+            <p><b>Bosch Serra Mármore Gdc 150 Titan 1500W 220V Com 1 Disco</b></p>
+            <p>De: <s>R$ 419,90</s><br>Por: R$ 312,79</p>
+            <p>🏷️ <b>CUPOM</b> PORTO15OFF</p>
+            <p>🛒 <b>LOJA</b> AMAZON</p>
+            <p>🔗 <b>LINK</b> <span class="wa-link">ir.ticapromos.com.br/amazon/5SRkv-01</span></p>
+          </div>
+          <span class="wa-hora">12:31</span>
+        </div>
+        <div class="wa-bolha">
+          <span class="wa-nome">Tica Promos</span>
+          <img class="wa-foto" src="imgs/B07B2XB9D4.jpg" alt="" width="480" height="480" loading="lazy">
+          <div class="wa-texto">
+            <p><b>Vonder, Parafusadeira e Furadeira 12 V</b></p>
+            <p>De: <s>R$ 242,08</s><br>Por: R$ 132,12</p>
+            <p>🏷️ <b>CUPOM</b> PORTO15OFF</p>
+            <p>🛒 <b>LOJA</b> AMAZON</p>
+            <p>🔗 <b>LINK</b> <span class="wa-link">ir.ticapromos.com.br/amazon/5SCXT-01</span></p>
+          </div>
+          <span class="wa-hora">15:47</span>
+        </div>
+      </div>
+    </div>
+    <p class="wa-legenda">Reprodução de dois avisos enviados no grupo em 05/12, com os dados do envio. O “de” é o preço de lista da loja naquele dia.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
     <h2>Como o Tico escolhe o que entra</h2>
     <ul class="regras">
       <li><b>Marca conhecida entra</b><p>Bosch, Makita, DeWalt, Vonder, Tramontina e outras com linha própria, como Mondial e The Black Tools.</p></li>
@@ -284,7 +349,7 @@ footer p{font-size:12px;color:var(--ardosia);max-width:72ch;margin:0 auto;line-h
   </div>
 </section>
 
-<section>
+<section class="faixa">
   <div class="wrap">
     <h2>Serve para os dois lados da bancada</h2>
     <div class="publicos">
@@ -294,7 +359,7 @@ footer p{font-size:12px;color:var(--ardosia);max-width:72ch;margin:0 auto;line-h
   </div>
 </section>
 
-<section class="faixa">
+<section>
   <div class="wrap">
     <h2>Perguntas rápidas</h2>
     <div class="faq">
@@ -307,7 +372,7 @@ footer p{font-size:12px;color:var(--ardosia);max-width:72ch;margin:0 auto;line-h
   </div>
 </section>
 
-<section class="fecho">
+<section class="fecho faixa">
   <div class="wrap">
     <img class="tico" src="imgs/tico-ferramentas.png" alt="" width="120" height="120" loading="lazy">
     <h2>A próxima ferramenta<br>já está no radar.</h2>

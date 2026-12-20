@@ -79,6 +79,10 @@ escolhe o que entra". Selo de data: Dia dos Pais → Black Friday → Natal, a a
 o preço que o produto costuma custar (mediana de 12 meses em
 `dados/tsp/precos_keepa_ref.json` na Amazon; mediana de `precos_hist_*` no
 Mercado Livre), nunca o "de" da loja; atualizar à mão quando envelhecerem.
+A seção "Chega assim no seu WhatsApp" é uma reprodução em HTML de avisos reais
+(dados de `dados/tsp/historico_envios_*` e código do link em
+`dados/tsp/links_rastreio_<dia>.json`); ao trocar os exemplos, usar só envios
+reais e manter a legenda.
 
 ## Agregador de links (`links/`)
 
